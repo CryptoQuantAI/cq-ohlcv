@@ -1,8 +1,8 @@
-cq-ohlcv
-High-Performance OHLCV Downloader for Crypto Markets
-Part of the CryptoQuantAI Trading Ecosystem
+# 🧭 cq-ohlcv  
+### High-Performance OHLCV Downloader for Crypto Markets  
+Part of the CryptoQuantAI ecosystem
 
-cq-ohlcv provides a fast, reliable, and unified interface for downloading OHLCV (Open-High-Low-Close-Volume) data from major cryptocurrency exchanges.
+`cq-ohlcv` provides a fast, unified, and developer-friendly interface for downloading, caching, and resampling OHLCV (Open-High-Low-Close-Volume) market data from top cryptocurrency exchanges.
 
 Supported exchanges:
 - Binance
@@ -13,75 +13,95 @@ Supported exchanges:
 - Coinbase
 - CCXT fallback
 
-This package powers all data retrieval for the full CryptoQuantAI ecosystem including backtesting, indicators, AI models, and automated trading.
+This package powers all data retrieval for the full CryptoQuantAI ecosystem including indicators, backtesting, AI models, and automated trading.
 
-============================================================
-FEATURES
-============================================================
+---
+
+## 🚀 FEATURES
 
 - Ultra-fast OHLCV downloader with caching
 - Multi-timeframe resampling (1m → 5m → 15m → 1h → 4h → 1d)
-- Automatic retry, backoff, and rate-limit handling
-- Save to CSV, Parquet, Feather
-- Automatic dataset versioning and folder structure
-- Normalized output columns across all exchanges
-- Simple Python API + CLI tool
-- Automatic exchange selection
+- Automatic retry & rate-limit handling
+- Save datasets to CSV / Parquet / Feather
+- Consistent OHLCV schema across all exchanges
+- Simple Python API + command-line tool
+- Strong error handling & data validation
+- Automatic exchange detection
 
-============================================================
-INSTALLATION
-============================================================
+---
 
+## 📦 INSTALLATION
+
+```bash
 pip install cq-ohlcv
+```
 
-Or install the full ecosystem:
+Or install the full suite:
+
+```bash
 pip install cq-indicators cq-backtester cq-trader cq-aimodels
+```
 
-============================================================
-QUICK START
-============================================================
+---
 
-Download latest OHLCV:
+## 💡 QUICK START
 
+### 1️⃣ Download market data
+
+```python
 from cq_ohlcv import OHLCV
 
 df = OHLCV("BTCUSDT", timeframe="5m", exchange="binance").load()
 print(df.tail())
+```
 
-------------------------------------------------------------
-Save to CSV:
-------------------------------------------------------------
+---
 
+### 2️⃣ Save to CSV
+
+```python
 OHLCV("ETHUSDT", "1h").save("data/eth_1h.csv")
+```
 
-------------------------------------------------------------
-Resample to higher timeframes:
-------------------------------------------------------------
+---
 
+### 3️⃣ Resample to higher timeframes
+
+```python
 df = OHLCV("BTCUSDT", "1m").load()
 df_15m = OHLCV.resample(df, "15m")
+```
 
 Supported timeframes:
-1m, 3m, 5m, 15m, 30m
-1h, 2h, 4h, 6h
+1m, 3m, 5m, 15m, 30m  
+1h, 2h, 4h, 6h  
 1d, 1w, 1M
 
-============================================================
-CLI USAGE
-============================================================
+---
 
-Download:
+## 🧰 COMMAND-LINE USAGE
+
+Download OHLCV:
+
+```bash
 cq-ohlcv download BTCUSDT --tf 5m --exchange binance
+```
 
-Save:
+Save to file:
+
+```bash
 cq-ohlcv save BTCUSDT --tf 1h --out ./data/btc_1h.csv
+```
 
 List supported exchanges:
-cq-ohlcv exchanges
 
-============================================================
-OUTPUT FORMAT
-============================================================
+```bash
+cq-ohlcv exchanges
+```
+
+---
+
+## 🧾 OUTPUT FORMAT
 
 Columns:
 timestamp, open, high, low, close, volume
@@ -91,16 +111,18 @@ Timestamp:
 - Milliseconds
 - Helper converters included
 
-============================================================
-FOLDER STRUCTURE
-============================================================
+---
 
+## 🗂 FOLDER STRUCTURE
+
+```
 cq-ohlcv/
 │
 ├── cq_ohlcv/
 │   ├── __init__.py
 │   ├── ohlcv.py
 │   ├── downloader.py
+│   │
 │   ├── exchanges/
 │   │   ├── base_exchange.py
 │   │   ├── binance.py
@@ -120,37 +142,40 @@ cq-ohlcv/
 ├── tests/
 ├── examples/
 └── README.md
+```
 
-============================================================
-ROADMAP
-============================================================
+---
 
-- Parquet & Arrow saving (done)
-- Realtime websocket streaming
-- Futures OHLCV support
-- Multi-exchange aggregation
-- GPU-accelerated resampling
+## 📅 ROADMAP
 
-============================================================
-CONTRIBUTING
-============================================================
+- ✅ Parquet & Arrow format saving  
+- ✅ Strong caching & retry system  
+- 🔄 Real-time websocket streaming  
+- 🔮 Futures & derivative OHLCV support  
+- 🧩 Multi-exchange data aggregation  
+- ⚙️ GPU-accelerated resampling (CuPy)  
 
-Contributions welcome.
+---
 
-Follow:
-- PEP8 + type hints
-- Black formatting
-- Good docstrings
+## 🤝 CONTRIBUTING
 
-============================================================
-LICENSE
-============================================================
+We welcome contributions. Please follow:
 
-MIT License — Free for commercial and personal use.
+- PEP8 + type hints  
+- Black formatting  
+- Clear docstrings  
+- Meaningful PR titles  
 
-============================================================
-MAINTAINED BY
-============================================================
+---
 
-CryptoQuantAI Development Team
+## ⚖️ LICENSE
+
+MIT License  
+Free for personal and commercial use.
+
+---
+
+## 👨‍💻 MAINTAINED BY
+
+CryptoQuantAI Development Team  
 AI-Powered Trading Infrastructure
